@@ -18,7 +18,7 @@
       "button": true,
       "variant": "outlined",
       "icon": "book",
-      "href": "https://github.com/SteinchenIO/ioBroker.vis-screensaver/blob/main/README-DE.md",
+      "href": "https://github.com/SteinchenIO/ioBroker.vis-screensaver/blob/main/README.md",
       "target": "_blank",
       "text": "Instructions (README)",
       "xs": 12,

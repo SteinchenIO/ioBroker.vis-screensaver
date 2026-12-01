@@ -213,14 +213,14 @@ class Screensaver extends utils.Adapter {
             const st = await detection.status(name => this.readFileAsync(this.namespace, name));
             await this.setStateAsync('info.detection', st.installed ? 'installed' : 'not installed', true);
         } catch (err) {
-            this.log.debug(`Status der Personenerkennung nicht lesbar: ${err.message}`);
+            this.log.debug(`Cannot read people detection status: ${err.message}`);
         }
 
         await this.refresh(true);
 
         if (this.settings.rescanMinutes > 0) {
             this.rescanTimer = this.setInterval(
-                () => this.refresh(false).catch(err => this.log.warn(`Neu einlesen fehlgeschlagen: ${err.message}`)),
+                () => this.refresh(false).catch(err => this.log.warn(`Rescan failed: ${err.message}`)),
                 this.settings.rescanMinutes * 60 * 1000,
             );
         }
@@ -324,7 +324,7 @@ class Screensaver extends utils.Adapter {
         if (fadeSeconds > slideSeconds - 1) {
             const fixed = Math.max(0, slideSeconds - 1);
             this.log.warn(
-                `Überblendung (${fadeSeconds} s) muss mindestens 1 s kürzer sein als die Dauer pro Bild (${slideSeconds} s). Verwende ${fixed} s.`,
+                `Fade time (${fadeSeconds} s) must be at least 1 s shorter than the display time per image (${slideSeconds} s). Using ${fixed} s.`,
             );
             fadeSeconds = fixed;
         }
@@ -381,7 +381,7 @@ class Screensaver extends utils.Adapter {
                     }
                 }
             } catch (err) {
-                this.log.warn(`Ordner "${source}" konnte nicht gelesen werden: ${err.message}`);
+                this.log.warn(`Folder "${source}" could not be read: ${err.message}`);
             }
         }
         return found.sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
@@ -398,7 +398,7 @@ class Screensaver extends utils.Adapter {
             const data = Buffer.isBuffer(res) ? res : res && (res.file || res.data);
             return getImageSize(Buffer.isBuffer(data) ? data : Buffer.from(data || ''));
         } catch (err) {
-            this.log.debug(`Bild "${entry.path}" konnte nicht geprüft werden: ${err.message}`);
+            this.log.debug(`Image "${entry.path}" could not be checked: ${err.message}`);
             return null;
         }
     }
@@ -425,12 +425,12 @@ class Screensaver extends utils.Adapter {
 
             const issues = [];
             if (e.size > s.maxFileKB * 1024) {
-                issues.push(`Datei ${Math.round(e.size / 1024)} KB (empfohlen höchstens ${s.maxFileKB} KB)`);
+                issues.push(`file ${Math.round(e.size / 1024)} KB (recommended maximum ${s.maxFileKB} KB)`);
             }
             if (dim && dim.width * dim.height > s.maxMegapixels * 1e6) {
                 const mp = (dim.width * dim.height) / 1e6;
                 issues.push(
-                    `${dim.width}×${dim.height} Pixel = ${mp.toFixed(1)} MP (empfohlen höchstens ${s.maxMegapixels} MP)`,
+                    `${dim.width}×${dim.height} pixels = ${mp.toFixed(1)} MP (recommended maximum ${s.maxMegapixels} MP)`,
                 );
             }
             if (issues.length) {
@@ -451,15 +451,15 @@ class Screensaver extends utils.Adapter {
             this.problemKey = problemKey;
             if (problems.length) {
                 this.log.warn(
-                    `${problems.length} von ${entries.length} Bildern sind größer als empfohlen. ` +
-                        'Verkleinern: in den Instanz-Einstellungen unter "Bilder" auf "Foto-Werkzeug öffnen" klicken (siehe README).',
+                    `${problems.length} of ${entries.length} images are larger than recommended. ` +
+                        'To shrink them, use the photo tool link in the instance settings under "Images" (see README).',
                 );
                 for (const p of problems.slice(0, MAX_LOGGED_PROBLEMS)) {
                     this.log.warn(`  ${p.file}: ${p.issues.join('; ')}`);
                 }
                 if (problems.length > MAX_LOGGED_PROBLEMS) {
                     this.log.warn(
-                        `  … und ${problems.length - MAX_LOGGED_PROBLEMS} weitere (siehe State info.imageReport)`,
+                        `  … and ${problems.length - MAX_LOGGED_PROBLEMS} more (see state info.imageReport)`,
                     );
                 }
             }
@@ -485,13 +485,13 @@ class Screensaver extends utils.Adapter {
             this.rev = Date.now();
             await this.writeConfig();
             await this.writeControl();
-            this.log.info(`${images.length} Bild(er) in "${this.settings.imageSource}" gefunden`);
+            this.log.info(`Found ${images.length} image(s) in "${this.settings.imageSource}"`);
         }
 
         if (images.length === 0 && !this.warnedEmpty) {
             this.warnedEmpty = true;
             this.log.warn(
-                `Keine Bilder in "${this.settings.imageSource}" gefunden. Der Bildschirmschoner startet erst, wenn Bilder vorhanden sind.`,
+                `No images found in "${this.settings.imageSource}". The screensaver only starts once images are available.`,
             );
         } else if (images.length > 0) {
             this.warnedEmpty = false;
@@ -570,7 +570,7 @@ class Screensaver extends utils.Adapter {
                 await this.setStateAsync(local, this.runtimeEnabled, true);
             }
         } catch (err) {
-            this.log.warn(`Steuerbefehl "${local}" fehlgeschlagen: ${err.message}`);
+            this.log.warn(`Control command "${local}" failed: ${err.message}`);
         }
     }
 
@@ -605,14 +605,14 @@ class Screensaver extends utils.Adapter {
                 await this.setStateAsync('info.detection', 'installed', true);
                 reply({
                     result: res.downloaded
-                        ? `Personenerkennung installiert (${(res.bytes / 1048576).toFixed(1)} MB). Foto-Werkzeug neu laden.`
-                        : 'Personenerkennung ist schon installiert. Es wurde nichts geladen.',
+                        ? `People detection installed (${(res.bytes / 1048576).toFixed(1)} MB). Reload the photo tool.`
+                        : 'People detection is already installed. Nothing was downloaded.',
                 });
             } else {
-                reply({ error: `Unbekannter Befehl: ${obj.command}` });
+                reply({ error: `Unknown command: ${obj.command}` });
             }
         } catch (err) {
-            this.log.warn(`Personenerkennung: ${err.message}`);
+            this.log.warn(`People detection: ${err.message}`);
             reply({ error: err.message });
         }
     }
