@@ -104,6 +104,9 @@ Do you like the adapter? You can support further development with a small donati
 
 ## Changelog
 
+### 0.1.37
+- Log messages and messages shown in the admin are now in English, as requested by the repository review. The admin help link opens the English README. Test dependency `@iobroker/testing` updated. No functional change.
+
 ### 0.1.36
 - Development tooling added: shared ioBroker ESLint configuration with a `lint` script, Dependabot, TypeScript configuration. Admin translations moved to the short file format (`admin/i18n/<lang>.json`). The test workflow now lints the code. No functional change.
 

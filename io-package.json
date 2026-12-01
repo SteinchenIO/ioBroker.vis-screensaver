@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-screensaver",
-    "version": "0.1.36",
+    "version": "0.1.37",
     "news": {
+      "0.1.37": {
+        "en": "Log messages and messages shown in the admin are now in English; the admin help link opens the English README; test dependency @iobroker/testing updated. No functional change.",
+        "de": "Log-Meldungen und im Admin angezeigte Meldungen sind jetzt englisch; der Hilfe-Link im Admin öffnet die englische README; Testabhängigkeit @iobroker/testing aktualisiert. Keine funktionale Änderung.",
+        "ru": "Сообщения журнала и сообщения в админ-интерфейсе теперь на английском языке; ссылка на справку в админке открывает английский README; обновлена тестовая зависимость @iobroker/testing. Функциональных изменений нет.",
+        "pt": "As mensagens de registo e as mensagens mostradas no admin estão agora em inglês; a ligação de ajuda no admin abre o README em inglês; dependência de teste @iobroker/testing atualizada. Sem alterações funcionais.",
+        "nl": "Logmeldingen en meldingen in de admin zijn nu in het Engels; de helplink in de admin opent de Engelse README; testafhankelijkheid @iobroker/testing bijgewerkt. Geen functionele wijziging.",
+        "fr": "Les messages du journal et ceux affichés dans l'admin sont maintenant en anglais ; le lien d'aide de l'admin ouvre le README anglais ; dépendance de test @iobroker/testing mise à jour. Aucun changement fonctionnel.",
+        "it": "I messaggi di log e quelli mostrati nell'admin sono ora in inglese; il link di aiuto nell'admin apre il README inglese; dipendenza di test @iobroker/testing aggiornata. Nessuna modifica funzionale.",
+        "es": "Los mensajes del registro y los mostrados en el admin ahora están en inglés; el enlace de ayuda del admin abre el README en inglés; dependencia de prueba @iobroker/testing actualizada. Sin cambios funcionales.",
+        "pl": "Komunikaty dziennika i komunikaty w panelu admin są teraz po angielsku; link do pomocy w panelu otwiera angielski README; zaktualizowano zależność testową @iobroker/testing. Bez zmian funkcjonalnych.",
+        "uk": "Повідомлення журналу та повідомлення в адмінці тепер англійською; посилання на довідку в адмінці відкриває англійський README; оновлено тестову залежність @iobroker/testing. Функціональних змін немає.",
+        "zh-cn": "日志消息和管理界面中显示的消息现为英文；管理界面的帮助链接打开英文 README；更新了测试依赖 @iobroker/testing。无功能变化。"
+      },
       "0.1.36": {
         "en": "Development tooling added (shared ESLint configuration, lint script, Dependabot); admin translations moved to the short file format. No functional change.",
         "de": "Entwicklungswerkzeuge ergänzt (gemeinsame ESLint-Konfiguration, Lint-Skript, Dependabot); Admin-Übersetzungen ins kurze Dateiformat umgestellt. Keine funktionale Änderung.",

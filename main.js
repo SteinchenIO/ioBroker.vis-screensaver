@@ -458,9 +458,7 @@ class Screensaver extends utils.Adapter {
                     this.log.warn(`  ${p.file}: ${p.issues.join('; ')}`);
                 }
                 if (problems.length > MAX_LOGGED_PROBLEMS) {
-                    this.log.warn(
-                        `  … and ${problems.length - MAX_LOGGED_PROBLEMS} more (see state info.imageReport)`,
-                    );
+                    this.log.warn(`  … and ${problems.length - MAX_LOGGED_PROBLEMS} more (see state info.imageReport)`);
                 }
             }
         }
